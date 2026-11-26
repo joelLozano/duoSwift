@@ -425,6 +425,26 @@ input:focus, select:focus { border-color: var(--blue); }
   .callout.tip { background: #12303f; border-color: #1f5672; }
   .callout.warn { background: #3a2a12; border-color: #6b4a1a; }
 }
+/* Curso de IA: glosario, "en palabras simples", ejemplo y "para profundizar" */
+.callout.plain { background: #EAFBF0; border-color: #B7EBC8; }
+.callout.example { background: #F3F0FF; border-color: #D6CCFF; }
+.callout.deep { background: var(--bg-2); border-color: var(--line); }
+.callout.deep summary { cursor: pointer; list-style: none; }
+.callout.deep summary::-webkit-details-marker { display: none; }
+.callout.deep summary b::after { content: ' ▾'; opacity: .6; }
+.callout.deep[open] summary { margin-bottom: 6px; }
+.glossary { margin-top: 16px; border-left: 5px solid var(--unit); }
+.glossary summary { cursor: pointer; }
+.glossary-hint { margin: 6px 0 0; font-size: .9rem; }
+.glossary dl { margin: 10px 0 0; display: grid; gap: 10px; }
+.glossary-item { padding: 10px 12px; border-radius: 12px; background: var(--bg-2); }
+.glossary-item dt { font-weight: 800; color: var(--unit); }
+.glossary-item dd { margin: 2px 0 0; font-weight: 500; }
+.glossary-ex { display: block; margin-top: 4px; font-size: .92rem; opacity: .85; }
+@media (prefers-color-scheme: dark) {
+  .callout.plain { background: #12301f; border-color: #1f5a37; }
+  .callout.example { background: #241d40; border-color: #3f3470; }
+}
 .reading-section.summary { border-top: 5px solid var(--unit); }
 .reading-section.summary ul { margin: 6px 0 0; padding-left: 20px; }
 .reading-section.summary li { margin: 6px 0; font-weight: 500; }

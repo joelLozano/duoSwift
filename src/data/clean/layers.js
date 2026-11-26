@@ -8,7 +8,7 @@
 import { uncleBob, apple, link } from '../sources.js'
 
 const M2 = 'Módulo 2 · La arquitectura limpia'
-const M3 = 'Módulo 3 · Clean Architecture en iOS'
+const M3 = 'Módulo 3 · Clean Architecture en apps reales (iOS y Android)'
 
 const CA = uncleBob('2012/08/13/the-clean-architecture.html', 'The Clean Architecture (2012)')
 const BOOK = link('Libro · Clean Architecture (R. C. Martin, 2017)', 'https://www.oreilly.com/library/view/clean-architecture-a/9780134494272/')

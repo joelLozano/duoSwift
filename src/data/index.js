@@ -4,17 +4,23 @@ import { unitsC } from './units-c.js'
 import { unitsD } from './units-d.js'
 import { unitsE } from './units-e.js'
 import { interview as swiftInterview, INTERVIEW_CATEGORIES as SWIFT_CATEGORIES } from './interview.js'
+import { module0 } from './ai/module0.js'
 import { module1 } from './ai/module1.js'
 import { module2 } from './ai/module2.js'
 import { module3 } from './ai/module3.js'
 import { module4 } from './ai/module4.js'
 import { module5 } from './ai/module5.js'
 import { aiInterview, AI_INTERVIEW_CATEGORIES } from './ai/interview.js'
+import { withGuide } from './ai/guide.js'
 import { cleanModule1, cleanModule2 } from './clean/module1.js'
 import { cleanModule3, cleanModule4 } from './clean/module2.js'
 import { cleanInterview, CLEAN_INTERVIEW_CATEGORIES } from './clean/interview.js'
 import { caLayers, caFlow, caFeature } from './clean/layers.js'
 import { cleanKotlin } from './clean/kotlin.js'
+import { cleanZero } from './clean/zero.js'
+import { cleanSolid } from './clean/solid.js'
+import { cleanLogin } from './clean/login.js'
+import { withCleanGuide } from './clean/guide.js'
 import { pyModule1 } from './python/module1.js'
 import { pyModule2, pyModule3 } from './python/module2.js'
 import { pyModule4 } from './python/ai.js'
@@ -31,6 +37,11 @@ import { swiftuiInterview, SWIFTUI_INTERVIEW_CATEGORIES } from './swiftui/interv
 import { kotlinModule2 } from './kotlin/module2.js'
 import { kotlinModule3 } from './kotlin/module3.js'
 import { kotlinInterview, KOTLIN_INTERVIEW_CATEGORIES } from './kotlin/interview.js'
+import { hexBasics } from './hex/basics.js'
+import { hexCore } from './hex/core.js'
+import { hexBeyond } from './hex/beyond.js'
+import { hexProject } from './hex/project.js'
+import { hexInterview, HEX_INTERVIEW_CATEGORIES } from './hex/interview.js'
 import { SIMPLE } from './simple/index.js'
 
 /**
@@ -60,13 +71,15 @@ const RAW_COURSES = [
   {
     id: 'ai',
     title: 'IA para iOS',
-    tagline: 'De fundamentos de ML a Apple Intelligence',
-    description: 'Fundamentos de IA y ML, Core ML / Core AI, Create ML, Vision, Speech, LLMs y prompting, Foundation Models, arquitectura y privacidad.',
+    tagline: 'Desde cero, sin tecnicismos, hasta Apple Intelligence',
+    description: 'Empieza sin saber nada: qué es la IA, cómo aprende una máquina y cómo funciona un chatbot, con ejemplos de la vida diaria. Luego avanza a fundamentos de ML, Core ML / Core AI, Create ML, Vision, Speech, LLMs y prompting, Foundation Models, arquitectura y privacidad. Cada lectura trae glosario, explicación en palabras simples y un apartado técnico para profundizar.',
     icon: '🤖',
     color: '#7C5CFF',
     level: 'Cero → Avanzado',
-    sourcesNote: 'Google ML Crash Course, Apple Developer, WWDC, Hugging Face, Anthropic, OpenAI, Google y NIST',
-    units: [...module1, ...module2, ...module3, ...module4, ...module5],
+    sourcesNote: 'Elements of AI, Google ML Crash Course, Apple Developer, WWDC, Hugging Face, Anthropic, OpenAI, Google y NIST',
+    // Módulo 0 sin tecnicismos → fundamentos → herramientas de Apple → LLMs → Apple Intelligence → buenas prácticas.
+    // withGuide añade glosario, intro, resumen y “en palabras simples” a las lecturas de los Módulos 2–5.
+    units: [...module0, ...module1, ...module2, ...module3, ...module4, ...module5].map(withGuide),
     interview: aiInterview,
     interviewCategories: AI_INTERVIEW_CATEGORIES,
     finalExamId: 'ai-final',
@@ -74,25 +87,46 @@ const RAW_COURSES = [
   {
     id: 'clean',
     title: 'Clean Architecture',
-    tagline: 'Arquitectura de software para apps iOS',
-    description: 'Principios SOLID, componentes, la regla de dependencia, casos de uso, puertos y adaptadores, y cómo aplicarlo en Swift y SwiftUI: dominio, datos, presentación, inyección de dependencias, módulos y pruebas.',
+    tagline: 'Desde cero hasta un login completo en Swift y Kotlin',
+    description: 'Empieza sin tecnicismos: qué es la arquitectura y el vocabulario básico de programación. Luego SOLID a fondo (un principio por lectura, con código malo y bueno), la regla de dependencia, capas, casos de uso, puertos y adaptadores, y su aplicación en Swift/SwiftUI y Kotlin/Compose: dominio, datos, presentación, inyección de dependencias, módulos y pruebas. Cierra con un proyecto final: un login completo construido paso a paso. Cada lectura trae glosario, explicación en palabras simples y apartados técnicos.',
     icon: '🏛️',
     color: '#0EA5A4',
-    level: 'Intermedio → Avanzado',
+    level: 'Cero → Avanzado',
     sourcesNote: 'Robert C. Martin, Alistair Cockburn, Jeffrey Palermo, Martin Fowler, Apple Developer y Swift.org',
     // Orden: principios → regla → capas → entidades/casos de uso → puertos → comunicación entre capas
     //        → capas en iOS/Android → feature completa → calidad
+    // + Módulo 0 sin tecnicismos, SOLID a fondo (panorama + una lectura por principio) y proyecto final (login).
+    // withCleanGuide añade glosario, intro, resumen y “en palabras simples” a las lecturas existentes.
     units: [
-      ...cleanModule1,
+      ...cleanZero,
+      ...cleanModule1.filter((u) => u.id !== 'ca-components' && u.id !== 'ca-solid'),
+      ...cleanSolid,
+      ...cleanModule1.filter((u) => u.id === 'ca-components'),
       cleanModule2[0], caLayers, ...cleanModule2.slice(1), caFlow,
       ...cleanModule3, caFeature,
       ...cleanModule4,
-    ],
+      ...cleanLogin,
+    ].map(withCleanGuide),
     // Versión Kotlin de los bloques de código (pestañas Swift / Kotlin)
     kotlinCode: cleanKotlin,
     interview: cleanInterview,
     interviewCategories: CLEAN_INTERVIEW_CATEGORIES,
     finalExamId: 'clean-final',
+  },
+  {
+    id: 'hex',
+    title: 'Arquitectura hexagonal',
+    tagline: 'Puertos y adaptadores, desde cero hasta una app completa en Swift y Kotlin',
+    description: 'Empieza sin tecnicismos (una consola, sus puertos y sus controles) y avanza paso a paso: el problema que resuelve, puertos de entrada y salida, adaptadores primarios y secundarios, la frontera y la dirección de las dependencias, el núcleo por dentro, el viaje de una petición, configuración por entorno y pruebas (incluidas pruebas de contrato). Luego, el mundo real: comparación con capas, Onion y Clean, DDD, apps móviles, antipatrones y cómo migrar una app existente. Cierra con un proyecto final: una app de cafetería con pantalla, deep link, pagos idempotentes y almacenamiento, en Swift/SwiftUI y Kotlin/Compose.',
+    icon: '⬡',
+    color: '#F59E0B',
+    level: 'Cero → Avanzado',
+    sourcesNote: 'Alistair Cockburn, Netflix Tech Blog, Martin Fowler, Jeffrey Palermo, Robert C. Martin, Herberto Graça, Apple Developer y Android Developers',
+    // Módulo 0 sin tecnicismos → fundamentos → núcleo y configuración → pruebas → mundo real → proyecto final
+    units: [...hexBasics, ...hexCore, ...hexBeyond, ...hexProject],
+    interview: hexInterview,
+    interviewCategories: HEX_INTERVIEW_CATEGORIES,
+    finalExamId: 'hex-final',
   },
   {
     id: 'algo',

@@ -3,7 +3,7 @@
 // (Package Manager, The Swift Programming Language), Martin Fowler y Robert C. Martin.
 import { apple, tspl, fowler, uncleBob, wwdc, link } from '../sources.js'
 
-const M3 = 'Módulo 3 · Clean Architecture en iOS'
+const M3 = 'Módulo 3 · Clean Architecture en apps reales (iOS y Android)'
 const M4 = 'Módulo 4 · Calidad y equilibrio'
 
 export const cleanModule3 = [

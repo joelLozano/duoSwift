@@ -1,87 +1,66 @@
-Aquí tienes un temario estructurado y completo diseñado específicamente para un **Desarrollador iOS** que busca posicionarse en los nuevos puestos de trabajo impulsados por **Inteligencia Artificial y Machine Learning en dispositivos móviles**.
+# Temario: IA para iOS — desde cero hasta Apple Intelligence
 
-Este plan abarca desde los fundamentos conceptuales hasta la implementación avanzada de modelos locales (On-Device) y la integración de arquitecturas nativas modernas como Apple Intelligence.
+Curso pensado para **dos tipos de persona**:
 
----
+- **Sin conocimientos técnicos**: empieza en el Módulo 0, sin programación ni matemáticas, con ejemplos de la vida diaria. Al terminar los Módulos 0 y 1 tendrás una base sólida para entender y conversar sobre IA.
+- **Con perfil técnico (desarrollo iOS)**: puedes leer rápido el Módulo 0 y profundizar desde el Módulo 1 con los apartados técnicos.
 
-# Temario: Especialización en IA para Desarrolladores iOS (Mobile AI Engineer)
+## Cómo está construida cada lectura
 
-## Módulo 1: Fundamentos de IA y Machine Learning para Desarrolladores Móviles
+| Elemento | Para quién | Qué aporta |
+|---|---|---|
+| 📌 Introducción | Todos | Qué vas a aprender y por qué importa |
+| 📖 Palabras clave | Todos | Glosario de cada término de la lectura, en palabras simples y con ejemplo |
+| 🟢 En palabras simples | No técnicos | La idea de cada sección antes del texto técnico (Módulos 2–5) |
+| 🌎 Ejemplo de la vida real | Todos | Situaciones cotidianas o de apps reales |
+| 🔬 Para profundizar | Técnicos | Fórmulas, detalles internos y decisiones de ingeniería (desplegable) |
+| Resumen | Todos | Lo esencial en 4–5 líneas |
+| 🧒 Explicado fácil | Todos | Analogía, gráfico y código comentado paso a paso |
 
-_Introducción conceptual adaptada a restricciones de hardware móvil (batería, memoria, procesamiento)._
-
-- **1.1 Conceptos Clave:** Machine Learning vs. Deep Learning vs. Generative AI.
-- **1.2 El ecosistema de IA en el desarrollo móvil:**
-- Computación en la nube (Cloud-based APIs: OpenAI, Anthropic, Gemini) vs. Computación local en el dispositivo (_On-Device AI_).
-- Ventajas del procesamiento local: Privacidad de datos, funcionamiento offline, latencia cero y coste de servidores cero.
-
-- **1.3 Terminología de Modelos:** Inferencia, entrenamiento, fine-tuning, cuantización (_Quantization_), embeddings y _tokens_.
-
----
-
-## Módulo 2: Ecosistema Nativo de Apple para Machine Learning (Core ML y Create ML)
-
-_Dominio de las herramientas propietarias de Apple para integrar inteligencia sin dependencias externas._
-
-- **2.1 Core ML Framework:**
-- Qué es y cómo optimiza la ejecución utilizando la Neural Engine, GPU y CPU de Apple Silicon.
-- Importación de modelos externos (conversión de PyTorch / TensorFlow a formato `.mlmodel` usando `coremltools`).
-
-- **2.2 Create ML:**
-- Entrenamiento de modelos personalizados directamente en macOS usando datos propios (clasificación de imágenes, texto, sonido y tablas tabulares).
-
-- **2.3 Frameworks de Visión y Procesamiento de Lenguaje Natural (NLP):**
-- **Vision Framework:** Reconocimiento de texto (OCR), detección de rostros, análisis de códigos de barras y segmentación de objetos en tiempo real.
-- **Natural Language Framework:** Análisis de sentimientos, etiquetado de tokens y clasificación de texto básica local.
-- **Speech Framework:** Transcripción de voz a texto avanzada (_SpeechAnalyzer_) ejecutada 100% en el dispositivo.
+La progresión siempre va de **lo simple → el ejemplo → el término técnico → el detalle avanzado**. Ningún término se usa sin explicarlo antes (en el texto o en el glosario).
 
 ---
 
-## Módulo 3: Modelos de Lenguaje Grande (LLMs) y Modelos Multimodales en iOS
+## Módulo 0 · IA desde cero (sin tecnicismos)
 
-_Cómo llevar la IA conversacional y generativa directamente a las aplicaciones de la App Store._
+_No necesitas saber programar._
 
-- **3.1 Integración de APIs Externas en Swift:**
-- Consumo eficiente de LLMs utilizando Swift Concurrency (`async/await`).
-- Manejo de flujos de datos en tiempo real mediante Server-Sent Events (SSE) para efectos de escritura fluida (_streaming responses_).
+- **0.1 La IA en tu día a día**: dónde ya la usas (Face ID, teclado, recomendaciones, mapas, spam, Fotos); qué es y qué no es; programa con reglas vs programa que aprende; por qué la IA explotó ahora.
+- **0.2 ¿Cómo aprende una máquina?**: aprender como un niño; datos y etiquetas; qué es un modelo; entrenar (estudiar) vs predecir (contestar el examen); las respuestas son probabilidades; memorizar vs aprender y sesgos; tres formas de aprender.
+- **0.3 ¿Cómo funciona un chatbot?**: el “autocompletado gigante” (LLM); tokens; el prompt (rol + tarea + contexto + formato); alucinaciones; fecha de corte, memoria y herramientas; IA generativa y multimodal.
+- **0.4 Usar la IA bien y con responsabilidad**: privacidad, nube vs dispositivo, sesgos, la IA como copiloto, cómo llega la IA a una app (API o modelo en el teléfono) y mapa del curso.
 
-- **3.2 Fundamentos de Prompt Engineering para Apps:**
-- Diseño de contextos dinámicos, estructuración de respuestas en formato JSON mediante APIs y control de tokens desde el cliente móvil.
+## Módulo 1 · Fundamentos de IA y Machine Learning
 
-- **3.3 Ejecución de Small Language Models (SLMs) en el Dispositivo:**
-- Introducción a la ejecución local de modelos compactos optimizados para mobile (por ejemplo, arquitecturas ligeras ejecutadas a través de frameworks como _MLX_ o bibliotecas de inferencia móvil).
+_De la intuición a los conceptos técnicos, con apartados “para profundizar”._
 
----
+- **1.1 IA, Machine Learning y Deep Learning**: cómo se relacionan; programación tradicional vs ML; regresión, clasificación y clustering; supervisado, no supervisado, refuerzo y generativo; entrenamiento vs inferencia.
+- **1.2 Cómo aprende un modelo**: predecir → medir el error → ajustar; features, labels y parámetros; pérdida, descenso de gradiente y tasa de aprendizaje; precisión, recall y umbrales; generalización y sobreajuste. _(Técnico: MSE, gradiente, SGD/Adam, matriz de confusión, F1, ROC/AUC, regularización, data leakage.)_
+- **1.3 Redes neuronales, tokens y embeddings**: capas que van de bordes a objetos; transformers y atención; tokens y ventana de contexto; embeddings, búsqueda semántica y RAG; tamaño, fine-tuning (LoRA) y cuantización. _(Técnico: backpropagation, Q/K/V, BPE, KV cache, similitud coseno, bases vectoriales.)_
+- **1.4 IA en la nube vs en el dispositivo**: ventajas de cada enfoque; RAM, batería, temperatura y compatibilidad; enfoque híbrido y Private Cloud Compute.
 
-## Módulo 4: Apple Intelligence y Frameworks de Próxima Generación
+## Módulo 2 · Ecosistema nativo de Apple
 
-_Aprovechamiento de las capacidades avanzadas introducidas en las versiones recientes de iOS._
+- **2.1 Core ML y Core AI**: ejecutar modelos en CPU, GPU y Neural Engine; formatos; convertir con coremltools; Core AI para modelos generativos (iOS 27).
+- **2.2 Create ML**: entrenar en la Mac con plantillas; transfer learning; entrenar desde código; evaluar antes de publicar.
+- **2.3 Vision, Natural Language y Speech**: OCR y análisis de imágenes; idioma, sentimiento y embeddings; SpeechAnalyzer.
 
-- **4.1 Foundation Models Framework:**
-- Uso de las APIs nativas de Swift para interactuar directamente con los modelos base de Apple y _Private Cloud Compute_.
+## Módulo 3 · LLMs en iOS
 
-- **4.2 Dynamic Profiles y Multimodal Prompts:**
-- Adaptación en tiempo real de instrucciones y herramientas dentro de una sesión continua de usuario.
+- **3.1 LLMs y prompt engineering**: temperatura y memoria; roles system/user/assistant; técnicas oficiales; salida estructurada (JSON + Codable); contexto, tokens e inyección de prompts.
+- **3.2 APIs de LLM con Swift**: arquitectura segura (app → backend → proveedor); async/await; streaming con SSE; exponer el stream a SwiftUI.
+- **3.3 Modelos pequeños en el dispositivo**: SLMs; Foundation Models, Core AI y MLX Swift; cálculo de memoria; distribución y pruebas.
 
-- **4.3 Evaluations Framework:**
-- Pruebas y validación automatizada del comportamiento de las características de IA bajo condiciones dinámicas en el entorno de desarrollo.
+## Módulo 4 · Apple Intelligence
 
----
+- **4.1 Foundation Models**: disponibilidad; sesiones e instrucciones; @Generable y @Guide; streaming y herramientas; límites.
+- **4.2 PCC, Dynamic Profiles y Evaluations**: Private Cloud Compute; prompts multimodales; Dynamic Profiles; protocolo LanguageModel; Evaluations framework.
 
-## Módulo 5: Arquitectura de Software, Rendimiento y Buenas Prácticas (Clean Architecture + AI)
+## Módulo 5 · Arquitectura y buenas prácticas
 
-_Diseño de código robusto y mantenible al integrar componentes de inteligencia artificial._
-
-- **5.1 Patrones de Diseño:**
-- Aplicación de principios SOLID separando la capa de red/modelo de IA de la interfaz de usuario (SwiftUI).
-- Gestión de estados reactivos con SwiftUI y Combine/ObservableObject para interfaces impulsadas por IA.
-
-- **5.2 Optimización de Rendimiento y Consumo Energético:**
-- Monitoreo de memoria RAM al cargar modelos pesados en dispositivos móviles de gama baja y media.
-- Uso de operaciones en segundo plano (`TaskPriority`, background threads) para evitar bloqueos en el hilo principal (_Main Thread_).
-
-- **5.3 Privacidad, Seguridad y Ética (Compliance):**
-- Encriptación de datos sensibles antes de enviarlos a APIs externas.
-- Cumplimiento de las directrices de privacidad de Apple App Store para aplicaciones que integran herramientas de machine learning e IA generativa.
+- **5.1 Arquitectura y rendimiento**: protocolos e inyección de dependencias; @Observable; no bloquear el hilo principal; memoria, energía y temperatura.
+- **5.2 Privacidad, seguridad y ética**: guía 5.1.2(i); declarar y proteger datos; seguridad de funciones con IA; diseño responsable; NIST AI RMF.
 
 ---
+
+**Fuentes principales**: Elements of AI (Universidad de Helsinki), Google Machine Learning Crash Course, Hugging Face LLM Course, documentación y sesiones WWDC de Apple, guías de prompting de Anthropic, OpenAI y Google, y NIST AI RMF.

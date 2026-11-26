@@ -63,6 +63,24 @@ export default function ReadingPage() {
         </div>
       )}
 
+      {unit.glossary?.length > 0 && (
+        <details className="glossary card" open={!isRead}>
+          <summary><b>📖 Palabras clave de esta lectura</b> <span className="muted">({unit.glossary.length})</span></summary>
+          <p className="muted glossary-hint">Si encuentras una palabra que no conoces, aquí está su significado en palabras simples.</p>
+          <dl>
+            {unit.glossary.map((g) => (
+              <div key={g.term} className="glossary-item">
+                <dt><Rich text={g.term} /></dt>
+                <dd>
+                  <Rich text={g.def} />
+                  {g.ex && <span className="glossary-ex"><b>Ejemplo:</b> <Rich text={g.ex} /></span>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+      )}
+
       <nav className="toc card">
         <b>En esta lectura</b>
         <ol>
@@ -77,6 +95,9 @@ export default function ReadingPage() {
       {unit.reading.map((s, i) => (
         <section key={i} id={`s${i}`} className="reading-section">
           <h2>{s.h}</h2>
+          {s.plain && (
+            <aside className="callout plain"><b>🟢 En palabras simples</b><p><Rich text={s.plain} /></p></aside>
+          )}
           <p><Rich text={s.p} /></p>
           {s.diagramBefore && <Diagram diagram={s.diagramBefore} />}
           {s.code && <CodeTabs code={s.code} />}
@@ -89,11 +110,21 @@ export default function ReadingPage() {
             </div>
           )}
           {s.after && <p><Rich text={s.after} /></p>}
+          {s.example && (
+            <aside className="callout example"><b>🌎 Ejemplo de la vida real</b><p><Rich text={s.example} /></p></aside>
+          )}
           {s.tip && (
             <aside className="callout tip"><b>💡 Consejo</b><p><Rich text={s.tip} /></p></aside>
           )}
           {s.warn && (
             <aside className="callout warn"><b>⚠️ Error común</b><p><Rich text={s.warn} /></p></aside>
+          )}
+          {s.deep && (
+            <details className="callout deep">
+              <summary><b>🔬 Para profundizar (perfil técnico)</b></summary>
+              <p><Rich text={typeof s.deep === 'string' ? s.deep : s.deep.p} /></p>
+              {s.deep.code && <CodeTabs code={s.deep.code} />}
+            </details>
           )}
         </section>
       ))}
