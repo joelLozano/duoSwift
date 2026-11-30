@@ -48,7 +48,7 @@ export default function Courses() {
                 <span className="pill ghost">🎚️ {c.level}</span>
                 <span className="pill ghost">🧱 {c.units.length} unidades</span>
                 <span className="pill ghost">❓ {c.questions.length} preguntas</span>
-                <span className="pill ghost">{c.id === 'ielts' ? `🗣️ ${c.interview.length} de Speaking` : `💼 ${c.interview.length} de entrevista`}</span>
+                {c.interview.length > 0 && <span className="pill ghost">{c.id === 'ielts' ? `🗣️ ${c.interview.length} de Speaking` : `💼 ${c.interview.length} de entrevista`}</span>}
               </div>
               {modules.length > 0 && (
                 <ol className="cc-modules">

@@ -37,7 +37,7 @@ export default function Exams() {
         <div className="ec-icon">🏆</div>
         <div className="ec-body">
           <h3>Examen final</h3>
-          <p className="muted small">40 preguntas de las {course.units.length} unidades ({course.questions.length} en el banco) · 30 min</p>
+          <p className="muted small">{Math.min(40, course.questions.length)} preguntas de las {course.units.length} unidades ({course.questions.length} en el banco) · 30 min</p>
           <Best results={progress.exams[course.finalExamId]} />
         </div>
       </Link>

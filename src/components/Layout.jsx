@@ -76,6 +76,7 @@ export default function Layout() {
   const lvl = levelInfo(progress.xp)
   const goalPct = Math.min(1, todayXp(progress) / progress.dailyGoal)
   const hasCourse = progress.enrolled.length > 0
+  const visibleNav = NAV.filter((n) => n.to !== '/interview' || course.interview.length > 0)
 
   // Cada pantalla nueva empieza arriba (con llaves: el efecto no debe devolver nada)
   useEffect(() => {
@@ -91,7 +92,7 @@ export default function Layout() {
         </Link>
         {hasCourse && <CourseSwitcher />}
         <nav>
-          {hasCourse && NAV.map((n) => (
+          {hasCourse && visibleNav.map((n) => (
             <NavLink key={n.to} to={n.to} end={n.end} className="nav-item">
               <span className="nav-icon">{n.icon}</span>
               <span>{n.to === '/interview' && course.id === 'ielts' ? 'Speaking' : n.label}</span>
@@ -140,10 +141,10 @@ export default function Layout() {
 
       {hasCourse && (
         <nav className="bottom-nav">
-          {NAV.map((n) => (
+          {visibleNav.map((n) => (
             <NavLink key={n.to} to={n.to} end={n.end} className="bnav-item">
               <span className="nav-icon">{n.icon}</span>
-              <span className="bnav-label">{n.label}</span>
+              <span className="bnav-label">{n.to === '/interview' && course.id === 'ielts' ? 'Speaking' : n.label}</span>
               {n.badge && due > 0 && <span className="badge">{due}</span>}
             </NavLink>
           ))}

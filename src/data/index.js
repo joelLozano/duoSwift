@@ -44,6 +44,7 @@ import { hexProject } from './hex/project.js'
 import { hexInterview, HEX_INTERVIEW_CATEGORIES } from './hex/interview.js'
 import { SIMPLE } from './simple/index.js'
 import { ieltsUnits, ieltsSpeakingCards } from './ielts/course.js'
+import { ehsMxModule1 } from './ehs-mx/module1.js'
 
 /**
  * Catálogo de cursos. Cada curso tiene sus unidades (lecciones + lectura),
@@ -198,6 +199,20 @@ const RAW_COURSES = [
     interview: ieltsSpeakingCards,
     interviewCategories: ['Experiencias', 'Hipótesis', 'Opiniones'],
     finalExamId: 'ielts-b2-final',
+  },
+  {
+    id: 'ehs-mx',
+    title: 'EHS México',
+    tagline: 'Seguridad y salud en el trabajo bajo la normativa mexicana',
+    description: 'Arquitectura legal de la SST en México (Constitución, LFT, RFSST y NOM-STPS), gestión preventiva con la NOM-030-STPS-2009 y la NOM-019-STPS-2011, ISO 45001:2018 y la matriz IPERC con jerarquía de controles.',
+    icon: '🦺',
+    color: '#0F766E',
+    level: 'Principiante',
+    sourcesNote: 'Ley Federal del Trabajo, RFSST, NOM-030-STPS-2009, NOM-019-STPS-2011 e ISO 45001:2018',
+    units: [...ehsMxModule1],
+    interview: [],
+    interviewCategories: [],
+    finalExamId: 'ehs-mx-final',
   },
 ]
 
