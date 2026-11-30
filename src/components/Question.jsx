@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { CodeBlock, Rich } from './Code.jsx'
+export { isAnswered, isCorrect, correctAnswerText } from '../lib/question.js'
 
 // Barajado estable por pregunta durante la sesión de la página (no cambia al volver a ella)
 const SALT = Math.floor(Math.random() * 1e9)
@@ -20,41 +21,7 @@ const TYPE_LABEL = {
   tf: '¿Verdadero o falso?',
   fill: 'Completa el código',
   order: 'Ordena las líneas',
-}
-
-export function isAnswered(q, value) {
-  if (q.t === 'order') return Array.isArray(value) && value.length === q.lines.length
-  return value !== undefined && value !== null
-}
-
-export function isCorrect(q, value) {
-  switch (q.t) {
-    case 'mc':
-      return value === q.a
-    case 'tf':
-      return value === q.a
-    case 'fill':
-      return value === q.a
-    case 'order':
-      return Array.isArray(value) && value.map((i) => q.lines[i]).join('\n') === q.lines.join('\n')
-    default:
-      return false
-  }
-}
-
-export function correctAnswerText(q) {
-  switch (q.t) {
-    case 'mc':
-      return q.opts[q.a]
-    case 'tf':
-      return q.a ? 'Verdadero' : 'Falso'
-    case 'fill':
-      return q.a
-    case 'order':
-      return q.lines.join('\n')
-    default:
-      return ''
-  }
+  text: 'Escribe tu respuesta en inglés',
 }
 
 export default function Question({ q, value, onChange, locked, status }) {
@@ -82,7 +49,7 @@ export default function Question({ q, value, onChange, locked, status }) {
 
   return (
     <div className="question">
-      <div className="q-type">{TYPE_LABEL[q.t]}</div>
+      <div className="q-type">{q.t === 'fill' && q.courseId === 'ielts' ? 'Completa la frase' : q.t === 'order' && q.courseId === 'ielts' ? 'Ordena la frase' : TYPE_LABEL[q.t]}</div>
       <h2 className="q-prompt"><Rich text={q.q} /></h2>
 
       {q.t === 'fill' ? (
@@ -137,6 +104,13 @@ export default function Question({ q, value, onChange, locked, status }) {
 
       {q.t === 'order' && (
         <OrderExercise q={q} order={order} value={value || []} onChange={onChange} locked={locked} />
+      )}
+      {q.t === 'text' && (
+        <div>
+          <label htmlFor={`answer-${q.id}`} className="muted small">Escribe la frase solicitada. / Write the requested sentence.</label>
+          <input id={`answer-${q.id}`} className="search" type="text" value={value || ''} disabled={locked} onChange={(e) => onChange(e.target.value)} autoComplete="off" />
+          <p className="muted small">Se aceptan las respuestas indicadas; no se evalúa redacción libre. / Only expected answers are accepted; free writing is not graded.</p>
+        </div>
       )}
     </div>
   )

@@ -4,6 +4,7 @@ import Question, { isAnswered, isCorrect, correctAnswerText } from './Question.j
 import { Rich } from './Code.jsx'
 import { useProgress } from '../context/ProgressContext.jsx'
 import { minutesToNextHeart } from '../lib/game.js'
+import ExplanationLanguage, { useExplanationLanguage } from './ExplanationLanguage.jsx'
 
 /**
  * Sesión estilo Duolingo: una pregunta a la vez, botón "Comprobar",
@@ -11,6 +12,7 @@ import { minutesToNextHeart } from '../lib/game.js'
  */
 export default function QuizSession({ questions, useHearts = false, onExit, onComplete, title }) {
   const { progress, answer, loseHeart } = useProgress()
+  const [language, setLanguage] = useExplanationLanguage()
   const [queue, setQueue] = useState(questions)
   const [pos, setPos] = useState(0)
   const [value, setValue] = useState(undefined)
@@ -74,6 +76,7 @@ export default function QuizSession({ questions, useHearts = false, onExit, onCo
         return
       }
       if (phase !== 'answer' || !q) return
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
       const n = Number(e.key)
       if (q.t === 'tf' && (n === 1 || n === 2)) setValue(n === 1)
       if (q.t === 'mc' && n >= 1 && n <= q.opts.length) {
@@ -118,6 +121,7 @@ export default function QuizSession({ questions, useHearts = false, onExit, onCo
       {combo >= 3 && phase === 'feedback' && lastCorrect && <div className="combo">🔥 ¡{combo} seguidas!</div>}
 
       <main className="session-body" key={pos}>
+        {q.courseId === 'ielts' && <ExplanationLanguage language={language} onChange={setLanguage} />}
         {pos >= total && phase === 'answer' && <div className="retry-tag">Repite lo que fallaste</div>}
         <Question q={q} value={value} onChange={setValue} locked={phase === 'feedback'} status={lastCorrect === null ? null : lastCorrect ? 'correct' : 'wrong'} />
       </main>
@@ -128,7 +132,7 @@ export default function QuizSession({ questions, useHearts = false, onExit, onCo
             <div className="feedback">
               <div className="feedback-title">{lastCorrect ? '¡Excelente!' : 'Respuesta correcta:'}</div>
               {!lastCorrect && <pre className="feedback-answer">{correctAnswerText(q)}</pre>}
-              {q.ex && <p className="feedback-ex"><Rich text={q.ex} /></p>}
+              {q.ex && <p className="feedback-ex"><Rich text={language === 'en' && q.exEn ? q.exEn : q.ex} /></p>}
             </div>
           ) : (
             <button className="btn btn-ghost hide-sm" onClick={() => { setValue(undefined) }} disabled={value === undefined}>Borrar</button>

@@ -55,6 +55,12 @@ El workflow define `BASE_PATH=/<repo>/` para que Vite genere las rutas correctas
 | **Progreso** | Nivel, XP, racha, precisión, gráfica de XP de 14 días, mapa de actividad de 12 semanas, dominio por unidad (basado en la fuerza de memoria) e historial de exámenes. |
 | **Perfil** | Meta diaria (10/30/50/100 XP), estado del almacenamiento, cerrar sesión y reiniciar progreso. |
 
+### 🌍 Inglés B2 · B2 avanzado
+
+El curso incluye 16 unidades de gramática y vocabulario: tiempos verbales, condicionales, modales, voz pasiva, estilo indirecto, oraciones de relativo, patrones verbales, artículos, conectores, vocabulario y estructuras de énfasis. Cada lectura incluye explicaciones en español e inglés, analogías, ejemplos adicionales, errores comunes y diagramas comparativos o líneas de tiempo cuando corresponde. Incluye ejercicios de selección, completar, ordenar y escribir respuestas breves, y tarjetas para practicar conversación. El selector de idioma recuerda la preferencia en el navegador; cambia las explicaciones, no toda la interfaz.
+
+La conversación se practica en voz alta y se autoevalúa; la app no graba ni evalúa la pronunciación. Las respuestas escritas se comparan con respuestas previstas: no se corrigen ensayos ni se evalúan respuestas abiertas. Los exámenes de la app son repasos del temario y no asignan una banda IELTS. Los identificadores de las nuevas lecciones son diferentes de los de la versión anterior; el progreso anterior se conserva guardado, pero no se aplica a contenidos distintos.
+
 ## Cursos, contenido y fuentes
 
 | Curso | Unidades | Preguntas | Entrevista |

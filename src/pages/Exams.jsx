@@ -31,6 +31,7 @@ export default function Exams() {
       <p className="muted">
         Exámenes cronometrados sin pistas: verás tus resultados y explicaciones al final. Necesitas {Math.round(EXAM_PASS * 100)}% para aprobar. Los exámenes de unidad se desbloquean al completar sus lecciones.
       </p>
+      {course.id === 'ielts' && <p className="callout warn">Estos exámenes repasan el contenido del curso; no evalúan ensayos ni voz y no asignan una banda oficial IELTS.</p>}
 
       <Link to={`/exam/${course.finalExamId}`} className="card exam-card featured" style={{ '--swift': course.color }}>
         <div className="ec-icon">🏆</div>

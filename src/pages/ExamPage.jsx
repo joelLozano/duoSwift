@@ -2,11 +2,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { unitQuestions, isUnitComplete, EXAM_PASS, isFinalExam } from '../data/index.js'
 import { useProgress } from '../context/ProgressContext.jsx'
-import Question, { isAnswered, isCorrect } from '../components/Question.jsx'
+import Question, { correctAnswerText, isAnswered, isCorrect } from '../components/Question.jsx'
 import ResultScreen, { fmtTime } from '../components/ResultScreen.jsx'
 import { Rich } from '../components/Code.jsx'
 import { examConfig } from './Exams.jsx'
 import { shuffle } from '../lib/game.js'
+import ExplanationLanguage, { useExplanationLanguage } from '../components/ExplanationLanguage.jsx'
 
 function pickFinal(course, count) {
   // Reparte preguntas equitativamente entre las unidades del curso
@@ -18,6 +19,7 @@ export default function ExamPage() {
   const { examId } = useParams()
   const navigate = useNavigate()
   const { progress, saveExam, answer } = useProgress()
+  const [language, setLanguage] = useExplanationLanguage()
   const cfg = examConfig(examId)
   const [phase, setPhase] = useState('intro') // intro | running | done
   const [attempt, setAttempt] = useState(0)
@@ -75,6 +77,7 @@ export default function ExamPage() {
         <div className="session-center">
           <div className="big-emoji">{cfg.icon}</div>
           <h1>{cfg.title}</h1>
+          {cfg.course.id === 'ielts' && <p className="callout warn">Práctica de la app: no es un examen oficial IELTS y no predice tu banda.</p>}
           <ul className="rules">
             <li>📋 {questions.length} preguntas</li>
             <li>⏱️ {cfg.minutes} minutos</li>
@@ -110,13 +113,15 @@ export default function ExamPage() {
         </ResultScreen>
         <section className="exam-review">
           <h2>Revisión</h2>
+          {cfg.course.id === 'ielts' && <ExplanationLanguage language={language} onChange={setLanguage} />}
           {questions.map((q, i) => {
             const ok = isCorrect(q, answers[q.id])
             return (
               <div key={q.id} className={`card review-item ${ok ? 'ok' : 'bad'}`}>
                 <div className="ri-head">{ok ? '✅' : '❌'} Pregunta {i + 1}{!isAnswered(q, answers[q.id]) && ' · sin responder'}</div>
                 <Question q={q} value={answers[q.id]} onChange={() => {}} locked status={ok ? 'correct' : 'wrong'} />
-                {q.ex && <p className="feedback-ex"><Rich text={q.ex} /></p>}
+                {!ok && q.t === 'text' && <p className="feedback-ex"><b>Respuesta esperada:</b> {correctAnswerText(q)}</p>}
+                {q.ex && <p className="feedback-ex"><Rich text={language === 'en' && q.exEn ? q.exEn : q.ex} /></p>}
               </div>
             )
           })}

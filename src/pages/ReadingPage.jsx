@@ -5,18 +5,22 @@ import { useProgress } from '../context/ProgressContext.jsx'
 import { CodeTabs, Rich } from '../components/Code.jsx'
 import { PhonePreview, Diagram } from '../components/Illustration.jsx'
 import SimpleExplain from '../components/SimpleExplain.jsx'
+import ExplanationLanguage, { useExplanationLanguage } from '../components/ExplanationLanguage.jsx'
 
 export default function ReadingPage() {
   const { unitId } = useParams()
   const { progress, markReading } = useProgress()
+  const [language, setLanguage] = useExplanationLanguage()
   const navigate = useNavigate()
   const { state } = useLocation()
-  const unit = unitById[unitId]
+  const originalUnit = unitById[unitId]
   // Llaves obligatorias: un efecto solo puede devolver una función de limpieza
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [unitId])
-  if (!unit) return <Navigate to="/readings" replace />
+  if (!originalUnit) return <Navigate to="/readings" replace />
+  const unit = language === 'en' && originalUnit.translations?.en ? { ...originalUnit, ...originalUnit.translations.en } : originalUnit
+  const englishExplanations = language === 'en' && Boolean(originalUnit.translations?.en)
 
   const isRead = Boolean(progress.readings[unitId])
   const course = courseById[unit.courseId]
@@ -42,6 +46,7 @@ export default function ReadingPage() {
         </div>
       </header>
 
+      {unit.translations?.en && <ExplanationLanguage language={language} onChange={setLanguage} />}
       {!isRead && canPractice && (
         <aside className="callout tip read-gate">
           <b>📖 Primero, la lectura</b>
@@ -111,13 +116,13 @@ export default function ReadingPage() {
           )}
           {s.after && <p><Rich text={s.after} /></p>}
           {s.example && (
-            <aside className="callout example"><b>🌎 Ejemplo de la vida real</b><p><Rich text={s.example} /></p></aside>
+            <aside className="callout example"><b>🌎 {englishExplanations ? 'Example' : 'Ejemplo de la vida real'}</b><p><Rich text={s.example} /></p></aside>
           )}
           {s.tip && (
             <aside className="callout tip"><b>💡 Consejo</b><p><Rich text={s.tip} /></p></aside>
           )}
           {s.warn && (
-            <aside className="callout warn"><b>⚠️ Error común</b><p><Rich text={s.warn} /></p></aside>
+            <aside className="callout warn"><b>⚠️ {englishExplanations ? 'Common mistake' : 'Error común'}</b><p><Rich text={s.warn} /></p></aside>
           )}
           {s.deep && (
             <details className="callout deep">

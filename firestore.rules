@@ -1,9 +1,28 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Cada usuario solo puede leer y escribir su propio progreso.
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // Solo se aceptan los campos que escribe la app, con tipos y tamaños razonables.
+    function isValidUserDoc(d) {
+      return d.keys().hasOnly(['progress', 'name', 'updatedAt'])
+        && (!('name' in d) || d.name == null || (d.name is string && d.name.size() <= 80))
+        && (!('progress' in d) || d.progress == null || d.progress is map)
+        && (!('updatedAt' in d) || d.updatedAt is timestamp);
+    }
+
+    // Cada usuario solo puede leer y escribir su propio documento.
     match /users/{uid} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && isValidUserDoc(request.resource.data);
+    }
+
+    // Cualquier otra ruta queda cerrada.
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }

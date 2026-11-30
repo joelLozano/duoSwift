@@ -3,6 +3,7 @@ import { useProgress } from '../context/ProgressContext.jsx'
 import { CodeBlock, Rich } from '../components/Code.jsx'
 import { formatInterval, isDue } from '../lib/srs.js'
 import { useCourse } from '../lib/selectors.js'
+import ExplanationLanguage, { useExplanationLanguage } from '../components/ExplanationLanguage.jsx'
 
 const LEVELS = ['Todos', 'Junior', 'Mid', 'Senior']
 const RATINGS = [
@@ -15,6 +16,7 @@ const RATINGS = [
 export default function Interview() {
   const { progress, rateInterview } = useProgress()
   const course = useCourse()
+  const [language, setLanguage] = useExplanationLanguage()
   const { interview, interviewCategories: INTERVIEW_CATEGORIES } = course
   const [cat, setCat] = useState('Todas')
   const [level, setLevel] = useState('Todos')
@@ -54,10 +56,13 @@ export default function Interview() {
 
   return (
     <div className="page">
-      <h1 className="page-title">💼 Entrevista · {course.title}</h1>
+      <h1 className="page-title">{course.id === 'ielts' ? '🗣️ Speaking' : '💼 Entrevista'} · {course.title}</h1>
       <p className="muted">
-        {interview.length} preguntas frecuentes para puestos de {course.id === 'ai' ? 'Mobile AI Engineer (iOS)' : 'Swift/iOS'}. Practica en modo tarjetas: intenta responder en voz alta, revela la respuesta y califica qué tan bien la sabías. Dominadas: {known}/{interview.length}.
+        {course.id === 'ielts'
+          ? `${interview.length} preguntas originales de práctica oral. Responde en voz alta y autoevalúate: la app no graba ni evalúa la pronunciación. Dominadas: ${known}/${interview.length}.`
+          : `${interview.length} preguntas frecuentes para puestos de ${course.id === 'ai' ? 'Mobile AI Engineer (iOS)' : 'Swift/iOS'}. Practica en modo tarjetas: intenta responder en voz alta, revela la respuesta y califica qué tan bien la sabías. Dominadas: ${known}/${interview.length}.`}
       </p>
+      {course.id === 'ielts' && <ExplanationLanguage language={language} onChange={setLanguage} />}
 
       <div className="filters">
         <div className="seg">
@@ -86,7 +91,7 @@ export default function Interview() {
               <h2 className="fc-q">{card.q}</h2>
               {revealed ? (
                 <div className="fc-a">
-                  <p><Rich text={card.a} /></p>
+                  <p><Rich text={language === 'es' && card.aEs ? card.aEs : card.a} /></p>
                   {card.code && <CodeBlock code={card.code} />}
                   {card.src && <a className="src-link" href={card.src.url} target="_blank" rel="noreferrer">{card.src.label} ↗</a>}
                 </div>
@@ -129,7 +134,7 @@ export default function Interview() {
                   </button>
                   {open === i.id && (
                     <div className="acc-body">
-                      <p><Rich text={i.a} /></p>
+                      <p><Rich text={language === 'es' && i.aEs ? i.aEs : i.a} /></p>
                       {i.code && <CodeBlock code={i.code} />}
                       <div className="acc-foot">
                         <span className="pill ghost">{i.cat} · {i.level}</span>

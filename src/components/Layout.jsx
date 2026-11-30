@@ -94,7 +94,7 @@ export default function Layout() {
           {hasCourse && NAV.map((n) => (
             <NavLink key={n.to} to={n.to} end={n.end} className="nav-item">
               <span className="nav-icon">{n.icon}</span>
-              <span>{n.label}</span>
+              <span>{n.to === '/interview' && course.id === 'ielts' ? 'Speaking' : n.label}</span>
               {n.badge && due > 0 && <span className="badge">{due}</span>}
             </NavLink>
           ))}

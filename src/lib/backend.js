@@ -10,6 +10,8 @@ const firebaseConfig = {
   messagingSenderId: env.VITE_FIREBASE_MESSAGING_SENDER_ID,
   appId: env.VITE_FIREBASE_APP_ID,
 }
+// Opcional: clave de sitio de reCAPTCHA Enterprise para Firebase App Check (bloquea clientes que no sean tu app)
+const appCheckSiteKey = env.VITE_FIREBASE_APPCHECK_SITE_KEY
 
 export const firebaseEnabled = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId)
 
@@ -24,6 +26,10 @@ function fb() {
         import('firebase/firestore'),
       ])
       const app = initializeApp(firebaseConfig)
+      if (appCheckSiteKey) {
+        const { initializeAppCheck, ReCaptchaEnterpriseProvider } = await import('firebase/app-check')
+        initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(appCheckSiteKey), isTokenAutoRefreshEnabled: true })
+      }
       return { app, auth: authMod.getAuth(app), db: fsMod.getFirestore(app), authMod, fsMod }
     })()
   }
@@ -59,9 +65,36 @@ const emitLocal = () => {
   const user = u ? { uid: u.uid, name: u.name, email: u.email } : null
   listeners.forEach((cb) => cb(user))
 }
-async function hash(text) {
+// Modo local: las contraseñas nunca se guardan; se guarda un hash PBKDF2-SHA256 con sal aleatoria
+// por usuario y muchas iteraciones (lento a propósito para dificultar ataques de fuerza bruta).
+const PBKDF2_ITERATIONS = 310_000
+const toB64 = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes)))
+const fromB64 = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))
+
+async function derivePassword(password, saltB64) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits'])
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', hash: 'SHA-256', salt: fromB64(saltB64), iterations: PBKDF2_ITERATIONS },
+    key,
+    256,
+  )
+  return toB64(bits)
+}
+
+async function newPasswordRecord(password) {
+  const salt = toB64(crypto.getRandomValues(new Uint8Array(16)))
+  return { v: 2, salt, hash: await derivePassword(password, salt) }
+}
+
+// Formato anterior (SHA-256 sin sal): solo para verificar y migrar cuentas locales existentes
+async function legacyHash(text) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
   return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('')
+}
+
+async function verifyPassword(user, email, password) {
+  if (user.v === 2) return (await derivePassword(password, user.salt)) === user.hash
+  return user.hash === (await legacyHash(email + ':' + password))
 }
 
 /* ---------------------------- API pública ---------------------------- */
@@ -93,7 +126,7 @@ export async function signUp(name, email, password) {
   if (users[email]) throw new Error('Ya existe una cuenta con ese correo.')
   if (password.length < 6) throw new Error('La contraseña debe tener al menos 6 caracteres.')
   const uid = 'local-' + crypto.randomUUID()
-  users[email] = { uid, name, email, hash: await hash(email + ':' + password) }
+  users[email] = { uid, name, email, ...(await newPasswordRecord(password)) }
   lsSet(LS_USERS, users)
   lsSet(LS_SESSION, uid)
   emitLocal()
@@ -106,8 +139,14 @@ export async function signIn(email, password) {
     try { await authMod.signInWithEmailAndPassword(auth, email, password) } catch (e) { throw friendly(e) }
     return
   }
-  const u = lsGet(LS_USERS, {})[email]
-  if (!u || u.hash !== (await hash(email + ':' + password))) throw new Error('Correo o contraseña incorrectos.')
+  const users = lsGet(LS_USERS, {})
+  const u = users[email]
+  if (!u || !(await verifyPassword(u, email, password))) throw new Error('Correo o contraseña incorrectos.')
+  if (u.v !== 2) {
+    // Migra en silencio el hash antiguo al formato seguro
+    users[email] = { uid: u.uid, name: u.name, email: u.email, ...(await newPasswordRecord(password)) }
+    lsSet(LS_USERS, users)
+  }
   lsSet(LS_SESSION, u.uid)
   emitLocal()
 }
@@ -127,7 +166,11 @@ export async function resetPassword(email) {
 export async function signOut() {
   if (firebaseEnabled) {
     const { auth, authMod } = await fb()
-    return authMod.signOut(auth)
+    // El progreso está a salvo en la nube: no dejamos una copia en el dispositivo (útil en equipos compartidos)
+    const uid = auth.currentUser?.uid
+    await authMod.signOut(auth)
+    if (uid) localStorage.removeItem(progressKey(uid))
+    return
   }
   localStorage.removeItem(LS_SESSION)
   emitLocal()

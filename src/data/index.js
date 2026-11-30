@@ -43,6 +43,7 @@ import { hexBeyond } from './hex/beyond.js'
 import { hexProject } from './hex/project.js'
 import { hexInterview, HEX_INTERVIEW_CATEGORIES } from './hex/interview.js'
 import { SIMPLE } from './simple/index.js'
+import { ieltsUnits, ieltsSpeakingCards } from './ielts/course.js'
 
 /**
  * Catálogo de cursos. Cada curso tiene sus unidades (lecciones + lectura),
@@ -183,6 +184,20 @@ const RAW_COURSES = [
     interview: pythonInterview,
     interviewCategories: PYTHON_INTERVIEW_CATEGORIES,
     finalExamId: 'python-final',
+  },
+  {
+    id: 'ielts',
+    title: 'Inglés B2 · B2 avanzado',
+    tagline: 'Gramática, vocabulario y estructuras para comunicarte',
+    description: 'Aprende tiempos verbales, condicionales, modales, voz pasiva, estilo indirecto, subordinadas y vocabulario con explicaciones en español e inglés, analogías, diagramas y ejercicios. Practica estructuras útiles también para contextos académicos.',
+    icon: '🌍',
+    color: '#2563EB',
+    level: 'B2 → B2 avanzado',
+    sourcesNote: 'British Council · gramática B1-B2 y condicionales',
+    units: ieltsUnits,
+    interview: ieltsSpeakingCards,
+    interviewCategories: ['Experiencias', 'Hipótesis', 'Opiniones'],
+    finalExamId: 'ielts-b2-final',
   },
 ]
 
